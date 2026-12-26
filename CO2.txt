@@ -1,0 +1,32 @@
+SELECT
+    o.id AS order_id,
+    COALESCE(SUM(l.qty * l.unit_cents), 0) AS total_cents
+FROM orders AS o
+LEFT JOIN order_lines AS l
+    ON o.id = l.order_id
+WHERE o.id = %(order_id)s
+  AND o.tenant_id = %(tenant_id)s
+GROUP BY o.id;
+
+
+Get:201 Success 
+
+{
+    "order_id": "O1",
+    "total_cents": 600
+}
+
+404 Not Found: When the order does not exist or belongs to another tenant.
+{
+    "error": "order_not_found"
+}
+
+401 Unauthorized: When authentication credentials are missing.
+
+{
+    "error": "authentication_required"
+}
+
+The tenant_id must come from the verified authentication token, not from client input.
+Otherwise, a user could change the tenant ID and access another tenant's data. 
+This security issue is called IDOR (Insecure Direct Object Reference).

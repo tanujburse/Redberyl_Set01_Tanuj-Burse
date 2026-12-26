@@ -1,0 +1,26 @@
+Document indexing process
+        |
+Refund Policy Documents
+        |
+Text Extraction
+        |
+Text Chunking
+        |
+Generate Embeddings
+        |
+Vector Database + Metadata
+        |
+Question answering process
+
+
+
+
+Staff Question
+       |
+Tenant and Version Filtering
+       |
+Retrieve Relevant Chunks
+       |
+LLM + Retrieved Evidence
+       |
+Grounded Answer with Citations
